@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>selftest</title>
+<style>body{font:13px/1.4 system-ui}pre{font:12px/1.45 ui-monospace,monospace;background:#0f1a26;color:#9ef0b4;padding:12px;max-height:340px;overflow:auto;white-space:pre-wrap}iframe{width:100%;height:1400px;border:2px solid #444}</style>
+</head>
+<body>
+<pre id="log">running…</pre>
+<iframe id="fr" src="index.html" title="app under test"></iframe>
+<script>
+var out = [];
+function log(){ var a = Array.prototype.slice.call(arguments).map(function (x) { return typeof x === 'string' ? x : JSON.stringify(x); }); out.push(a.join(' ')); document.getElementById('log').textContent = out.join('\n'); }
+window.addEventListener('error', function (e) { log('WINDOW ERROR', e.message, e.filename + ':' + e.lineno); });
+window.addEventListener('unhandledrejection', function (e) { log('UNHANDLED', String(e.reason && (e.reason.name + ': ' + e.reason.message))); });
+function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+document.getElementById('fr').addEventListener('load', function () {
+  (async function () {
+    var fr = document.getElementById('fr'), w = fr.contentWindow, d = fr.contentDocument;
+    w.addEventListener('error', function (e) { log('IFRAME ERROR', e.message, 'line ' + e.lineno); });
+    await sleep(1500);
+    log('pdfjs loaded:', typeof w.pdfjsLib !== 'undefined', '| JSZip:', typeof w.JSZip !== 'undefined');
+
+    /* 1. plain fetch of the sample PDF */
+    try {
+      var r = await fetch('sample-2page.pdf');
+      var b = await r.blob();
+      log('FETCH', r.status, r.headers.get('content-type'), b.size + ' bytes');
+    } catch (e) { log('FETCH FAILED', e.name + ': ' + e.message); }
+
+    /* 2. feed the real <input type=file> the way a picker would */
+    try {
+      var r2 = await fetch('sample-2page.pdf');
+      var b2 = await r2.blob();
+      var f = new w.File([b2], 'sample-2page.pdf', { type: 'application/pdf' });
+      var dt = new DataTransfer();
+      dt.items.add(f);
+      var inp = d.getElementById('file');
+      inp.files = dt.files;
+      inp.dispatchEvent(new w.Event('change', { bubbles: true }));
+      log('input.files after change =', inp.files.length);
+    } catch (e) { log('FILE FEED FAILED', e.name + ': ' + e.message); }
+
+    await sleep(2000);
+    log('filelist:', d.getElementById('filelist').innerText.replace(/\n/g, ' | '), '| convert disabled =', d.getElementById('convert').disabled);
+
+    /* 3. press Convert and wait for the result */
+    d.getElementById('convert').click();
+    for (var i = 0; i < 80; i++) {
+      await sleep(500);
+      var s = d.getElementById('status').textContent;
+      if (/Done —|Stopped|Nothing was converted|Failed:/.test(s) && i > 1) break;
+    }
+    log('STATUS:', d.getElementById('status').textContent);
+    var caps = Array.prototype.map.call(d.querySelectorAll('.shot .cap'), function (x) { return x.innerText.replace(/\n/g, ' · '); });
+    log('SHOTS:', caps.length, caps.join('  ||  '));
+    var dims = Array.prototype.map.call(d.querySelectorAll('.shot img'), function (im) { return im.naturalWidth + 'x' + im.naturalHeight; });
+    log('IMG natural size:', dims.join(', '));
+    log('RESULTMETA:', d.getElementById('resultmeta').textContent);
+    log('ZIP enabled:', !d.getElementById('zip').disabled);
+    document.title = 'TEST DONE';
+  })();
+});
+</script>
+</body>
+</html>
