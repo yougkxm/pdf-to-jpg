@@ -39,8 +39,27 @@ interface, which cannot keep sub-folders when several files are uploaded by hand
 Nothing is sent anywhere: the page makes no request that carries the document, and it keeps
 working after the visitor disconnects (all scripts are served from this repo).
 
-## Verified on 2026-11-30 (live site)
+## Verified on 2026-11-30 (live site, real browser, real PDF)
 
-See `../evidence-2026-11-30/pdf-to-jpg-live.png` and `work/evidence-2026-11-30/pdf-to-jpg-record.md`
-for the run: two-page sample converted, images downloaded, ZIP opened, and the network log checked
-for third-party requests.
+| Check | Result |
+|---|---|
+| Sample PDF load | `sample-2page.pdf · 2 pages · 3 KB`, Convert enabled |
+| 150 DPI JPG | 2 images · 1275×1650 px · 118 KB / 39 KB (letter 8.5×11 in at 150 DPI) |
+| 300 DPI JPG | 2 images · 2550×3300 px · 306 KB / 111 KB |
+| Downloaded file (PIL) | 2550×3300, JFIF density **(300, 300)**, 169,543 bytes |
+| 300 DPI + 240 KB cap | both images under the cap, no downscale needed |
+| 300 DPI + 60 KB cap | p001 893×1155 → 105 DPI · 37 KB, p002 2040×2640 → 240 DPI · 47 KB, with the downscale stated in the status line |
+| Page range `2` + PNG | one image `sample-2page-p002.png` · 2550×3300 · 183 KB |
+| ZIP | `pdf-to-jpg-2026-11-30.zip`, 283,715 bytes, `pdf-to-jpg/` with both JPGs |
+| Network | every request the page made was `yougkxm.github.io/pdf-to-jpg/*` — no CDN, no third party, no upload |
+
+Full run notes (Korean): `work/evidence-2026-11-30/pdf-to-jpg-record.md`; screenshots in
+`work/evidence-2026-11-30/pdf-to-jpg-*.png`.
+
+## Maintenance notes
+
+- Bump `?v=N` in the three `<script>` tags in `index.html` whenever `app.js` changes, otherwise
+  returning visitors keep the cached script for up to 10 minutes (GitHub Pages sends
+  `cache-control: max-age=600`).
+- Deploys here were made through the GitHub web upload page because the GitHub CLI connection was
+  not available; files sit at the repository root for that reason.
