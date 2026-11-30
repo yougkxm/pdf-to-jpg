@@ -229,6 +229,33 @@
     });
   }
 
+  /* Canvas JPEGs carry no meaningful resolution, so a 300 DPI page would print at
+     screen size. Write the chosen DPI into the JFIF header (units = inches). */
+  function stampJpegDpi(blob, dpi) {
+    return blob.arrayBuffer().then(function (buf) {
+      var b = new Uint8Array(buf);
+      if (b.length < 4 || b[0] !== 0xFF || b[1] !== 0xD8) return blob;
+      var d = Math.min(65535, Math.max(1, Math.round(dpi)));
+      /* find an existing JFIF APP0 within the first 64 KB */
+      for (var i = 2; i < Math.min(b.length - 18, 65536); i++) {
+        if (b[i] === 0xFF && b[i + 1] === 0xE0 && b[i + 4] === 0x4A && b[i + 5] === 0x46 && b[i + 6] === 0x49 && b[i + 7] === 0x46 && b[i + 8] === 0x00) {
+          b[i + 11] = 1;
+          b[i + 12] = d >> 8; b[i + 13] = d & 0xFF;
+          b[i + 14] = d >> 8; b[i + 15] = d & 0xFF;
+          return new Blob([b], { type: 'image/jpeg' });
+        }
+        if (b[i + 1] !== 0xFF) continue;
+      }
+      /* no JFIF segment: insert one right after SOI */
+      var app0 = new Uint8Array([0xFF, 0xE0, 0x00, 0x10, 0x4A, 0x46, 0x49, 0x46, 0x00, 0x01, 0x01, 0x01, d >> 8, d & 0xFF, d >> 8, d & 0xFF, 0x00, 0x00]);
+      var out = new Uint8Array(b.length + app0.length);
+      out.set(b.subarray(0, 2), 0);
+      out.set(app0, 2);
+      out.set(b.subarray(2), 2 + app0.length);
+      return new Blob([out], { type: 'image/jpeg' });
+    }).catch(function () { return blob; });
+  }
+
   /* ---------- conversion ---------- */
   function convert() {
     if (state.busy || !state.files.length) return;
@@ -321,6 +348,14 @@
 
         return page.render({ canvasContext: ctx, viewport: vp }).promise.then(function () {
           return encodeWithLimit(canvas, type, quality, maxKB);
+        }).then(function (enc) {
+          if (enc.blob && type === 'image/jpeg') {
+            return stampJpegDpi(enc.blob, effectiveDpi).then(function (stamped) {
+              enc.blob = stamped;
+              return enc;
+            });
+          }
+          return enc;
         }).then(function (enc) {
           var name = baseName(f.name) + '-p' + String(job.page).padStart(3, '0') + '.' + ext;
           if (usedNames[name]) { usedNames[name]++; name = name.replace(/\.(\w+)$/, '-' + usedNames[name] + '.$1'); }
