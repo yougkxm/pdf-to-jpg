@@ -306,7 +306,63 @@
     var failures = [];
     var cappedPages = [];
     var sizeCapped = [];
+    var reducedPages = [];
     var docs = {};
+
+    /* Draw one page, then — if a size limit was asked for — retry at lower
+       resolutions until the JPEG fits, because lowering quality alone often
+       cannot reach a small portal limit on a text-heavy page. */
+    function convertPage(page, job, dpi, type, quality, maxKB) {
+      var baseScale = dpi / 72;
+      var vp0 = page.getViewport({ scale: baseScale });
+      if (vp0.width > MAX_DIM || vp0.height > MAX_DIM || vp0.width * vp0.height > MAX_PIXELS) {
+        var byDim = Math.min(MAX_DIM / vp0.width, MAX_DIM / vp0.height);
+        var byPixels = Math.sqrt(MAX_PIXELS / (vp0.width * vp0.height));
+        baseScale = baseScale * Math.min(byDim, byPixels);
+        cappedPages.push(job.page);
+      }
+      var factors = (maxKB && type === 'image/jpeg') ? [1, 0.8, 0.65, 0.5, 0.35] : [1];
+      var reduced = false;
+      var i = 0;
+
+      function attempt() {
+        var scale = baseScale * factors[i];
+        var vp = page.getViewport({ scale: scale });
+        var canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(vp.width));
+        canvas.height = Math.max(1, Math.round(vp.height));
+        var ctx = canvas.getContext('2d', { alpha: false });
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        var w = canvas.width, h = canvas.height;
+
+        return page.render({ canvasContext: ctx, viewport: vp }).promise.then(function () {
+          return encodeWithLimit(canvas, type, quality, maxKB);
+        }).then(function (enc) {
+          var fits = !maxKB || type !== 'image/jpeg' || !enc.blob || enc.blob.size <= maxKB * 1024;
+          canvas.width = canvas.height = 0;
+          if (!fits && i < factors.length - 1) {
+            i++;
+            reduced = true;
+            return attempt();
+          }
+          var out = {
+            blob: enc.blob,
+            w: w,
+            h: h,
+            dpi: Math.round(72 * scale),
+            quality: enc.quality,
+            sizeCapped: !fits,
+            reduced: reduced && fits
+          };
+          if (out.blob && type === 'image/jpeg') {
+            return stampJpegDpi(out.blob, out.dpi).then(function (b) { out.blob = b; return out; });
+          }
+          return out;
+        });
+      }
+      return attempt();
+    }
 
     function progress() {
       doneCount++;
@@ -327,61 +383,27 @@
       return docPromise.then(function (doc) {
         return doc.getPage(job.page);
       }).then(function (page) {
-        var scale = dpi / 72;
-        var vp = page.getViewport({ scale: scale });
-        var effectiveDpi = dpi;
-        if (vp.width > MAX_DIM || vp.height > MAX_DIM || vp.width * vp.height > MAX_PIXELS) {
-          var byDim = Math.min(MAX_DIM / vp.width, MAX_DIM / vp.height);
-          var byPixels = Math.sqrt(MAX_PIXELS / (vp.width * vp.height));
-          var k = Math.min(byDim, byPixels);
-          scale = scale * k;
-          effectiveDpi = Math.round(72 * scale);
-          vp = page.getViewport({ scale: scale });
-          cappedPages.push(job.page);
-        }
-        var canvas = document.createElement('canvas');
-        canvas.width = Math.max(1, Math.round(vp.width));
-        canvas.height = Math.max(1, Math.round(vp.height));
-        var ctx = canvas.getContext('2d', { alpha: false });
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        return page.render({ canvasContext: ctx, viewport: vp }).promise.then(function () {
-          return encodeWithLimit(canvas, type, quality, maxKB);
-        }).then(function (enc) {
-          if (enc.blob && type === 'image/jpeg') {
-            return stampJpegDpi(enc.blob, effectiveDpi).then(function (stamped) {
-              enc.blob = stamped;
-              return enc;
-            });
-          }
-          return enc;
-        }).then(function (enc) {
+        return convertPage(page, job, dpi, type, quality, maxKB).then(function (res) {
           var name = baseName(f.name) + '-p' + String(job.page).padStart(3, '0') + '.' + ext;
           if (usedNames[name]) { usedNames[name]++; name = name.replace(/\.(\w+)$/, '-' + usedNames[name] + '.$1'); }
           else usedNames[name] = 1;
 
-          if (!enc.blob) {
+          if (!res || !res.blob) {
             failures.push(name + ' (the browser could not encode this page)');
           } else {
             state.results.push({
               name: name,
-              blob: enc.blob,
-              w: canvas.width,
-              h: canvas.height,
-              dpi: effectiveDpi,
-              quality: enc.quality,
-              sizeCapped: enc.capped,
-              url: URL.createObjectURL(enc.blob)
+              blob: res.blob,
+              w: res.w,
+              h: res.h,
+              dpi: res.dpi,
+              quality: res.quality,
+              sizeCapped: res.sizeCapped,
+              url: URL.createObjectURL(res.blob)
             });
-            if (enc.capped) sizeCapped.push(name);
+            if (res.sizeCapped) sizeCapped.push(name);
+            if (res.reduced) reducedPages.push(name);
           }
-          canvas.width = canvas.height = 0;
-          progress();
-          return next();
-        }, function (err) {
-          canvas.width = canvas.height = 0;
-          failures.push(baseName(f.name) + '-p' + job.page + ' (' + ((err && err.message) || 'render failed') + ')');
           progress();
           return next();
         });
@@ -414,6 +436,7 @@
       if (state.cancel) bits.push('Stopped after ' + state.results.length + ' image' + (state.results.length === 1 ? '' : 's') + '.');
       else if (state.results.length) bits.push('Done — ' + state.results.length + ' image' + (state.results.length === 1 ? '' : 's') + ' ready.');
       if (cappedPages.length) bits.push('A very large page was reduced to fit the browser canvas (real resolution is shown on the image).');
+      if (reducedPages.length) bits.push(reducedPages.length + ' page' + (reducedPages.length === 1 ? ' was' : 's were') + ' re-rendered at a lower resolution to meet the size limit — the real DPI is shown on the image.');
       if (sizeCapped.length) bits.push(sizeCapped.length + ' page' + (sizeCapped.length === 1 ? '' : 's') + ' could not reach the size limit even at the lowest quality — those images are larger than asked.');
       if (failures.length) bits.push('Failed: ' + failures.join(', '));
       if (!state.results.length && !failures.length) bits.push('Nothing was converted.');

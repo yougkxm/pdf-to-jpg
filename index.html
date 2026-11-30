@@ -320,7 +320,7 @@
     <details><summary>Are my documents uploaded anywhere?</summary><p>No. The file is read by JavaScript on your device and the images are created there. The page has no upload endpoint, and it keeps working after you disconnect.</p></details>
     <details><summary>Which DPI should I choose?</summary><p><b>150</b> for reading on a screen, email and chat. <b>300</b> for printing and most document upload portals. <b>600</b> for photo specifications and high-quality print — expect large files (an A4 page at 600 DPI is about 5000×7000 pixels).</p></details>
     <details><summary>How do I convert only one page?</summary><p>Type that page number in the Pages field, for example <code>4</code> or <code>2-5</code>. Ranges use the PDF’s own page numbers, not the numbers printed on the page.</p></details>
-    <details><summary>Can I make each image under 240 KB for upload?</summary><p>Yes — enter 240 in “Max size per image”. The tool lowers the JPEG quality for that page until the file fits, and tells you when a page cannot be squeezed that far.</p></details>
+    <details><summary>Can I make each image under 240 KB for upload?</summary><p>Yes — enter 240 in “Max size per image”. The tool lowers the JPEG quality for that page and, when that is not enough, re-renders the page at a lower resolution until the file fits; the real DPI is shown on the image. If a page cannot be squeezed that far, it says so instead of handing you a file that will be rejected.</p></details>
     <details><summary>Why is the JPG bigger than the PDF?</summary><p>A PDF often stores a scanned page once as a compressed image; converting at 300 or 600 DPI re-samples it at a higher resolution than the original, which adds pixels without adding detail. If the PDF is a scan, 150–300 DPI is usually enough.</p></details>
     <details><summary>Does it work on a phone or tablet?</summary><p>Yes, in Chrome, Safari, Firefox and Edge. On iOS, images download to the Files app through the share sheet.</p></details>
   </section>
@@ -348,8 +348,8 @@
   </div>
 </footer>
 
-<script src="pdf.min.js?v=3"></script>
-<script src="jszip.min.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="pdf.min.js?v=4"></script>
+<script src="jszip.min.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
