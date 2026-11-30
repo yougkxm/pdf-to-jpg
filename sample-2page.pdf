@@ -1,0 +1,87 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [6 0 R 8 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 1098 >>
+stream
+BT /F1 24 Tf 1 0 0 1 56 710 Tm (PDF to JPG - sample document) Tj ET
+BT /F2 11 Tf 1 0 0 1 56 688 Tm (This file is served with the converter so you can try it before using your own PDF.) Tj ET
+0.85 w 0.6 0.6 0.6 RG 56 676 m 556 676 l S
+BT /F1 13 Tf 1 0 0 1 56 640 Tm (Page 1 of 2 - text, rules and a filled box) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 618 Tm (Free, local, no upload: everything on this page is rendered by your browser.) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 596 Tm (Resolution presets: 72 / 150 / 300 / 600 DPI, then JPG or PNG.) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 574 Tm (Page ranges: type 1-3,5 to export only some pages.) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 552 Tm (The sample has two pages, so a 150 DPI run should give two images,) Tj ET
+BT /F1 11 Tf 1 0 0 1 56 530 Tm (1275 x 1650 px each (letter size) and a ZIP of both.) Tj ET
+0.16 0.41 0.77 rg 56 380 200 90 re f
+BT /F1 14 Tf 1 1 1 rg 1 0 0 1 78 420 Tm (A filled box) Tj ET
+0.9 0.95 1 rg 0.16 0.41 0.77 RG 1.5 w 56 340 500 24 re B
+BT /F2 9 Tf 0.2 0.2 0.2 rg 1 0 0 1 64 348 Tm (If this box and both text sizes look sharp, the renderer is working.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 1362 >>
+stream
+BT /F1 20 Tf 1 0 0 1 56 710 Tm (Page 2 - a small table) Tj ET
+0.94 0.96 0.99 rg 56 660 500 24 re f
+BT /F1 10 Tf 1 0 0 1 62 667 Tm (Item) Tj ET
+BT /F1 10 Tf 1 0 0 1 206 667 Tm (Quantity) Tj ET
+BT /F1 10 Tf 1 0 0 1 336 667 Tm (Unit price) Tj ET
+BT /F1 10 Tf 1 0 0 1 446 667 Tm (Amount) Tj ET
+BT /F2 10 Tf 1 0 0 1 62 641 Tm (Paper (A4, 500 sheets)) Tj ET
+BT /F2 10 Tf 1 0 0 1 206 641 Tm (2) Tj ET
+BT /F2 10 Tf 1 0 0 1 336 641 Tm (6.50) Tj ET
+BT /F2 10 Tf 1 0 0 1 486 641 Tm (13.00) Tj ET
+0.85 w 0.85 0.88 0.92 RG 56 634 m 556 634 l S
+BT /F2 10 Tf 1 0 0 1 62 615 Tm (Ink cartridge) Tj ET
+BT /F2 10 Tf 1 0 0 1 206 615 Tm (1) Tj ET
+BT /F2 10 Tf 1 0 0 1 336 615 Tm (24.00) Tj ET
+BT /F2 10 Tf 1 0 0 1 486 615 Tm (24.00) Tj ET
+0.85 w 0.85 0.88 0.92 RG 56 608 m 556 608 l S
+BT /F2 10 Tf 1 0 0 1 62 589 Tm (Envelope) Tj ET
+BT /F2 10 Tf 1 0 0 1 206 589 Tm (10) Tj ET
+BT /F2 10 Tf 1 0 0 1 336 589 Tm (0.35) Tj ET
+BT /F2 10 Tf 1 0 0 1 486 589 Tm (3.50) Tj ET
+0.85 w 0.85 0.88 0.92 RG 56 582 m 556 582 l S
+BT /F2 10 Tf 1 0 0 1 62 563 Tm (Postage) Tj ET
+BT /F2 10 Tf 1 0 0 1 206 563 Tm (3) Tj ET
+BT /F2 10 Tf 1 0 0 1 336 563 Tm (1.20) Tj ET
+BT /F2 10 Tf 1 0 0 1 486 563 Tm (3.60) Tj ET
+0.85 w 0.85 0.88 0.92 RG 56 556 m 556 556 l S
+BT /F1 12 Tf 1 0 0 1 56 526 Tm (Total: 44.10) Tj ET
+BT /F2 9 Tf 0.35 0.35 0.35 rg 1 0 0 1 56 500 Tm (Sample data only - not a real invoice.) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000229 00000 n 
+0000000326 00000 n 
+0000001476 00000 n 
+0000001612 00000 n 
+0000003026 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+3162
+%%EOF

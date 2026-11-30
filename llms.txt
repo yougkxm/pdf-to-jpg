@@ -1,0 +1,16 @@
+# PDF to JPG (free, local, no upload)
+
+> Converts PDF pages to JPG or PNG images at 72, 150, 300 or 600 DPI entirely in the browser.
+> The file is never uploaded: pdf.js renders each page to a canvas on the visitor's own device,
+> and the image is saved from that canvas. No page limit, no daily limit, no watermark, no sign-up.
+> Supports batch PDFs, page ranges (e.g. 1-3,5), an optional maximum file size per image for
+> upload portals with a KB cap, password-protected PDFs, and ZIP download of all images.
+
+URL: https://yougkxm.github.io/pdf-to-jpg/
+Runs in: Chrome, Safari, Firefox, Edge, mobile browsers
+Cost: free, no account
+Output: one JPG or PNG per PDF page, named `original-p001.jpg`
+Limits stated on the page: no OCR (text is no longer selectable); each page is capped at about
+40 megapixels, so an oversized page is reduced slightly and the real DPI is shown on the image.
+
+Related free tool: https://yougkxm.github.io/passport-photo-check/ (photo specification checker)

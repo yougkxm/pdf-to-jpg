@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF to JPG — free, no upload, no page limit | Seller Tools</title>
+<meta name="description" content="Convert PDF pages to JPG or PNG at 72–600 DPI entirely in your browser. Nothing is uploaded, there is no daily limit and no watermark. Batch, page ranges, ZIP download.">
+<link rel="canonical" href="https://yougkxm.github.io/pdf-to-jpg/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:title" content="PDF to JPG — convert in your browser, nothing uploaded">
+<meta property="og:description" content="PDF pages to JPG or PNG at up to 600 DPI. Runs locally in your browser: no upload, no page limit, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yougkxm.github.io/pdf-to-jpg/">
+<meta property="og:site_name" content="Seller Tools">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PDF to JPG — free, local, no page limit">
+<meta name="twitter:description" content="Convert PDF pages to JPG/PNG at 72–600 DPI in your browser. Nothing is uploaded.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23142236'/%3E%3Ctext x='32' y='43' font-family='system-ui,sans-serif' font-size='26' font-weight='800' fill='%23fff' text-anchor='middle'%3EST%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#142236; --muted:#5b6b81; --line:#e3e7ee;
+    --accent:#1668c4; --accent-soft:#e8f1fb; --pos:#0f7a4a; --neg:#b3261e; --warn:#8a5300;
+    --radius:14px; --shadow:0 1px 2px rgba(20,34,54,.06),0 8px 24px rgba(20,34,54,.06);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo",sans-serif}
+  a{color:var(--accent)}
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+  .bar{max-width:1000px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:750;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+  .brand .mark{width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+  nav.top{display:flex;gap:16px;margin-left:auto;font-size:14px}
+  nav.top a{color:var(--muted);text-decoration:none}
+  nav.top a:hover{color:var(--accent)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+  .hero{padding:40px 0 22px}
+  .hero h1{margin:0 0 12px;font-size:clamp(26px,4.4vw,40px);line-height:1.15;letter-spacing:-.02em}
+  .hero p{margin:0;color:var(--muted);max-width:64ch;font-size:17px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .chip{font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);border:1px solid #cfe1f6;border-radius:999px;padding:5px 11px}
+  .chip.green{color:var(--pos);background:#e7f5ee;border-color:#c6e6d6}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:0 0 22px}
+  .drop{border:2px dashed #c6d2e2;border-radius:12px;padding:34px 18px;text-align:center;background:#fbfcfe;transition:border-color .15s,background .15s}
+  .drop.over{border-color:var(--accent);background:var(--accent-soft)}
+  .drop h2{margin:0 0 6px;font-size:18px}
+  .drop p{margin:0 0 14px;color:var(--muted);font-size:14px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:650;font-size:14px;padding:10px 15px;cursor:pointer;text-decoration:none}
+  .btn:hover{border-color:#b9c8db}
+  .btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+  .btn.primary:hover{background:#1d3350}
+  .btn.accent{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.accent:hover{background:#12579f}
+  .btn.small{padding:6px 10px;font-size:13px;border-radius:8px}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+  .row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+  .privacy{margin:14px 0 0;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+  .privacy b{color:var(--pos)}
+  .hidden{display:none !important}
+  .status{margin:14px 0 0;font-size:14px;padding:11px 13px;border-radius:10px;background:#eef3fa;color:#274a72;border:1px solid #d5e3f3}
+  .status.err{background:#fdecea;border-color:#f6c9c4;color:#8f1d16}
+  .status.warn{background:#fff6e6;border-color:#f2dcb0;color:var(--warn)}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+  .opt label,.opt .lab{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:7px}
+  .seg{display:flex;gap:4px;background:#eef1f6;border-radius:10px;padding:4px}
+  .seg button{flex:1;border:0;background:transparent;font:inherit;font-size:13px;font-weight:700;color:var(--muted);padding:7px 4px;border-radius:7px;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(20,34,54,.14)}
+  .hint{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+  input[type=text],input[type=password],input[type=number]{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+  input[type=range]{width:100%}
+  .filelist{display:grid;gap:8px;margin-top:14px}
+  .frow{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfcfe;font-size:14px}
+  .frow .nm{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .frow .meta{color:var(--muted);font-size:12.5px;white-space:nowrap}
+  .frow .x{margin-left:auto;border:0;background:transparent;color:var(--muted);font-size:18px;cursor:pointer;line-height:1;padding:2px 6px}
+  .frow .x:hover{color:var(--neg)}
+  .frow .pass{flex:1;min-width:120px}
+  .prog{height:8px;background:#e9eef6;border-radius:999px;overflow:hidden;margin-top:12px}
+  .prog > i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;margin-top:16px}
+  .shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+  .shot .thumb{background:#eef1f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M0 8L8 0H4L0 4zM8 8V4L4 8z' fill='%23dde3ec'/%3E%3C/svg%3E");display:grid;place-items:center;min-height:118px;padding:8px}
+  .shot img{max-width:100%;max-height:210px;display:block;box-shadow:0 1px 4px rgba(20,34,54,.18);background:#fff}
+  .shot .cap{padding:8px 10px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+  .shot .cap b{color:var(--ink);font-size:12.5px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .shot .cap a{font-weight:700;text-decoration:none;font-size:12.5px}
+  .upsell{margin-top:18px;padding:16px;border:1px solid #cfe1f6;background:linear-gradient(180deg,#f4f9ff,#ffffff);border-radius:12px}
+  .upsell h3{margin:0 0 8px;font-size:16px}
+  .upsell ul{margin:0 0 14px;padding-left:18px;color:var(--muted);font-size:14px}
+  .upsell li{margin:3px 0}
+  .upsell .bundlenote{margin:12px 0 0;font-size:13.5px;color:var(--muted)}
+  .upsell .bundlenote a{color:var(--accent);font-weight:700}
+  .price{font-weight:750}
+  .banner{margin:0 0 14px;padding:14px 15px;border-radius:12px;border:1px solid #f0d9a8;background:#fffaf0}
+  .banner h3{margin:0 0 6px;font-size:15px}
+  .banner p{margin:0 0 10px;font-size:14px;color:#5c4a2a}
+  .content{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin:0 0 22px}
+  .content h2{margin:0 0 10px;font-size:21px;letter-spacing:-.01em}
+  .content h3{margin:18px 0 6px;font-size:16px}
+  .content p{color:#33465e;margin:0 0 12px}
+  .content code{background:#eef1f6;border-radius:5px;padding:1px 6px;font-size:.92em}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  .steps li{counter-increment:s;position:relative;padding-left:40px;color:#33465e;font-size:15px}
+  .steps li:before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:13px}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .split ul{margin:0;padding-left:18px;color:#33465e;font-size:14.5px}
+  .split li{margin:5px 0}
+  details{border-top:1px solid var(--line);padding:12px 0}
+  details:first-of-type{border-top:0}
+  summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--ink)}
+  details p{margin:8px 0 0;font-size:14.5px}
+  .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+  .tools a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;background:#fbfcfe}
+  .tools a:hover{border-color:#b9c8db}
+  .tools b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:2px}
+  .tools span{color:var(--muted);font-size:13px}
+  footer{border-top:1px solid var(--line);margin-top:10px;padding:24px 0 40px;color:var(--muted);font-size:13.5px}
+  footer .links{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:640px){
+    .wrap{padding:0 14px}
+    .hero{padding:26px 0 16px}
+    .hero p{font-size:15.5px}
+    section.card{padding:14px;border-radius:12px}
+    .split{grid-template-columns:1fr}
+    nav.top{width:100%;margin-left:0;overflow-x:auto;padding-top:2px}
+    .drop{padding:24px 12px}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebApplication",
+      "name":"PDF to JPG Converter",
+      "url":"https://yougkxm.github.io/pdf-to-jpg/",
+      "applicationCategory":"UtilitiesApplication",
+      "operatingSystem":"Any (web browser)",
+      "browserRequirements":"Requires JavaScript",
+      "description":"Convert PDF pages to JPG or PNG at 72 to 600 DPI in the browser. The file is never uploaded; conversion runs locally with pdf.js.",
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+      "featureList":["No upload, runs in the browser","JPG and PNG output","72, 150, 300 and 600 DPI","Page ranges","Batch conversion","ZIP download","Optional maximum file size per image"],
+      "isAccessibleForFree":true,
+      "publisher":{"@type":"Organization","name":"Seller Tools","url":"https://yougkxm.github.io/"}
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"Is this PDF to JPG converter really free, with no page limit?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no page limit, no daily conversion limit, no watermark and no sign-up. The tool runs entirely in your browser, so there is no server cost to limit."}},
+        {"@type":"Question","name":"Are my documents uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The PDF is read with JavaScript (pdf.js) on your own device and each page is drawn to a canvas in memory. The site has no upload endpoint, and the images are created and saved on your device. You can disconnect from the internet after the page has loaded and it still works."}},
+        {"@type":"Question","name":"Which DPI should I choose?","acceptedAnswer":{"@type":"Answer","text":"150 DPI is enough for reading on a screen, email and chat. 300 DPI is the usual requirement for printing and for most document upload portals. 600 DPI is for photo specifications and high-quality print, and produces very large files."}},
+        {"@type":"Question","name":"Can I convert only some pages of a PDF?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type a page range such as 1-3,5 or 2- and only those pages are exported. The page numbers refer to the PDF pages, not printed page numbers."}},
+        {"@type":"Question","name":"Does converting to JPG keep the text searchable?","acceptedAnswer":{"@type":"Answer","text":"No. A JPG or PNG is a picture of the page, so the text layer is gone and no OCR is applied. The images are for uploads, printing and sharing; use the original PDF when you need selectable text."}},
+        {"@type":"Question","name":"Can I make each image under a size limit, such as 240 KB?","acceptedAnswer":{"@type":"Answer","text":"Yes. Enter a maximum size in KB and the JPEG quality is lowered for that page until it fits. If a page cannot fit even at the lowest quality, the tool says so instead of silently exporting a file that will be rejected."}},
+        {"@type":"Question","name":"What about password-protected PDFs?","acceptedAnswer":{"@type":"Answer","text":"Type the password when asked. It is used in the page to decrypt the document and is never sent anywhere or stored."}}
+      ]
+    },
+    {
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Seller Tools","item":"https://yougkxm.github.io/"},
+        {"@type":"ListItem","position":2,"name":"PDF to JPG","item":"https://yougkxm.github.io/pdf-to-jpg/"}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="https://yougkxm.github.io/"><span class="mark">ST</span> Seller Tools</a>
+    <nav class="top">
+      <a href="https://yougkxm.github.io/">Margin Calculator</a>
+      <a href="https://yougkxm.github.io/bank-to-csv/">Bank → CSV</a>
+      <a href="https://yougkxm.github.io/passport-photo-check/">Passport photo check</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>PDF to JPG — converted in your browser, never uploaded</h1>
+    <p>Turn any PDF into JPG or PNG images at the resolution you need — 72, 150, 300 or 600 DPI. Your file is read on your own device, so private documents such as IDs, bank statements and contracts never leave your computer.</p>
+    <div class="chips">
+      <span class="chip green">100% local · no upload</span>
+      <span class="chip">No page limit</span>
+      <span class="chip">No sign-up, no watermark</span>
+      <span class="chip">JPG · PNG · up to 600 DPI</span>
+      <span class="chip">Batch + ZIP</span>
+    </div>
+  </div>
+
+  <section class="card" aria-label="PDF to JPG converter">
+    <div class="drop" id="drop">
+      <h2>Drop PDF files here</h2>
+      <p>or choose files from your device · several PDFs at once are fine</p>
+      <button class="btn primary" id="pick" type="button">Choose PDF files</button>
+      <input type="file" id="file" accept="application/pdf,.pdf" multiple class="sr">
+      <div class="row-actions" style="justify-content:center">
+        <button class="btn" id="sample" type="button">Try a sample PDF (2 pages)</button>
+      </div>
+    </div>
+
+    <div class="filelist hidden" id="filelist"></div>
+
+    <div class="opts">
+      <div class="opt">
+        <span class="lab" id="dpi-lab">Resolution (DPI)</span>
+        <div class="seg" role="group" aria-labelledby="dpi-lab" id="dpi">
+          <button type="button" data-dpi="72" aria-pressed="false">72</button>
+          <button type="button" data-dpi="150" aria-pressed="true">150</button>
+          <button type="button" data-dpi="300" aria-pressed="false">300</button>
+          <button type="button" data-dpi="600" aria-pressed="false">600</button>
+        </div>
+        <span class="hint" id="dpi-hint">150 DPI — good for screens, email and chat.</span>
+      </div>
+      <div class="opt">
+        <span class="lab" id="fmt-lab">Format</span>
+        <div class="seg" role="group" aria-labelledby="fmt-lab" id="fmt">
+          <button type="button" data-fmt="jpeg" aria-pressed="true">JPG</button>
+          <button type="button" data-fmt="png" aria-pressed="false">PNG</button>
+        </div>
+        <span class="hint">JPG is smaller; PNG is lossless and keeps sharp text.</span>
+      </div>
+      <div class="opt" id="quality-opt">
+        <label for="quality">JPG quality — <span id="qval">92</span></label>
+        <input type="range" id="quality" min="50" max="100" value="92" step="1">
+        <span class="hint">Lower quality means a smaller file.</span>
+      </div>
+      <div class="opt">
+        <label for="pages">Pages (optional)</label>
+        <input type="text" id="pages" placeholder="all pages — e.g. 1-3,5" inputmode="numeric">
+        <span class="hint">Leave empty to convert every page.</span>
+      </div>
+      <div class="opt">
+        <label for="maxkb">Max size per image, KB (optional)</label>
+        <input type="text" id="maxkb" placeholder="e.g. 240" inputmode="numeric">
+        <span class="hint">For portals with an upload limit. JPG only.</span>
+      </div>
+    </div>
+
+    <div class="row-actions">
+      <button class="btn accent" id="convert" type="button" disabled>Convert to JPG</button>
+      <button class="btn hidden" id="cancel" type="button">Stop</button>
+      <span class="meta hint" id="estimate"></span>
+    </div>
+    <div class="prog hidden" id="progwrap"><div class="prog"><i id="progbar"></i></div></div>
+
+    <p class="privacy"><span aria-hidden="true">🔒</span><span><b>100% private — runs locally in your browser.</b> There is no upload endpoint on this site: the PDF is parsed by JavaScript on this page (pdf.js) and each page is turned into an image on your own device. Nothing is sent anywhere and no file is stored on a server.</span></p>
+    <div class="status hidden" id="status" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="card hidden" id="result" aria-label="Converted images">
+    <div class="row-actions" style="margin:0 0 6px">
+      <button class="btn accent" id="zip" type="button">Download all as ZIP</button>
+      <button class="btn" id="reset" type="button">Start over</button>
+      <span class="hint" id="resultmeta"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="card" aria-label="Related paid tool">
+    <div class="upsell" style="margin-top:0">
+      <h3>Turning documents in for a passport, visa or government application?</h3>
+      <ul>
+        <li>Many portals reject a photo for reasons the form never explains — head height, background, shadows, eye line.</li>
+        <li><b>Passport Photo Check Pro</b> ($12.99, one payment) measures your photo against the official rules for the US, UK, Schengen, Canada, Australia, India, Japan, Korea and more, and exports an exact-pixel 600 DPI file plus a 4×6 inch print sheet.</li>
+        <li>It runs in the browser too: the photo is never uploaded.</li>
+      </ul>
+      <div class="row-actions" style="margin-top:0">
+        <a class="btn accent" href="https://8299181964131.gumroad.com/l/passport-photo-check?utm_source=pdf-to-jpg&amp;utm_medium=webtool&amp;utm_campaign=cross_sell" target="_blank" rel="noopener">Check a passport photo — $12.99</a>
+        <a class="btn" href="https://yougkxm.github.io/passport-photo-check/?utm_source=pdf-to-jpg&amp;utm_medium=webtool&amp;utm_campaign=cross_sell" target="_blank" rel="noopener">Try it free for US, Korea and Schengen</a>
+      </div>
+      <p class="bundlenote">Converting seller paperwork instead? The <a href="https://8299181964131.gumroad.com/l/seller-tools-bundle?utm_source=pdf-to-jpg&amp;utm_medium=webtool&amp;utm_campaign=cross_sell" target="_blank" rel="noopener">$49 All-in-One Bundle</a> (normally $131.98) covers bank statements to Excel, receipts to a tax CSV, Etsy review analysis and profit math.</p>
+    </div>
+  </section>
+
+  <section class="content">
+    <h2>How to convert a PDF to JPG</h2>
+    <ol class="steps">
+      <li><b>Drop your PDF</b> into the box above, or press <em>Choose PDF files</em>. Several files at once are fine.</li>
+      <li><b>Pick the resolution and format.</b> 150 DPI for screens and email, 300 DPI for printing and most upload portals, 600 DPI for photo specifications.</li>
+      <li><b>Press Convert.</b> Each page appears as an image you can download one by one, or all at once as a ZIP.</li>
+    </ol>
+    <p style="margin-top:14px">Everything happens inside this page. There is no upload step, no queue, no “wait 30 seconds”, and no daily limit — the only limit is your own computer’s memory, because each page is drawn at full resolution in the browser.</p>
+  </section>
+
+  <section class="content">
+    <h2>Why “no upload” matters for a PDF</h2>
+    <p>Most free PDF converters work by sending the file to their server. That is how they enforce “1 file per day”, how they show ads next to your document, and why their privacy pages say files are “deleted after one hour”. A PDF that goes to a server exists on someone else’s disk for a while, and a scanned passport page, a bank statement or a signed contract is exactly the kind of file people regret sending.</p>
+    <p>This converter never sends the file. The PDF is read with pdf.js — the same open-source renderer Mozilla uses in Firefox — and each page is painted onto a canvas in your browser’s memory. The image you download is the canvas, saved by your browser. You can even load the page once, disconnect from the internet and convert a whole folder offline.</p>
+  </section>
+
+  <section class="content">
+    <h2>What it does, and what it does not</h2>
+    <div class="split">
+      <ul>
+        <li>PDF → JPG or PNG, one image per page.</li>
+        <li>72 / 150 / 300 / 600 DPI, exactly as chosen (very large pages may be reduced slightly and the real DPI is shown).</li>
+        <li>Page ranges such as <code>1-3,5</code>, batch PDFs, ZIP download.</li>
+        <li>Optional maximum file size per image, for upload portals with a KB cap.</li>
+        <li>Password-protected PDFs — type the password, it stays in the page.</li>
+      </ul>
+      <ul>
+        <li>No OCR: the image is a picture of the page, so text is no longer selectable.</li>
+        <li>No editing, cropping or photo retouching — that is a different tool.</li>
+        <li>No email, no account, no watermark, no cookie that records what you converted.</li>
+        <li>No server-side batch job: 500-page PDFs at 600 DPI will be slow and memory-hungry, so convert those in ranges.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="content">
+    <h2>Questions people ask</h2>
+    <details open><summary>Is it really free, with no page limit?</summary><p>Yes. No page limit, no daily limit, no watermark, no sign-up. There is no server doing the work, so there is no per-page cost to limit.</p></details>
+    <details><summary>Are my documents uploaded anywhere?</summary><p>No. The file is read by JavaScript on your device and the images are created there. The page has no upload endpoint, and it keeps working after you disconnect.</p></details>
+    <details><summary>Which DPI should I choose?</summary><p><b>150</b> for reading on a screen, email and chat. <b>300</b> for printing and most document upload portals. <b>600</b> for photo specifications and high-quality print — expect large files (an A4 page at 600 DPI is about 5000×7000 pixels).</p></details>
+    <details><summary>How do I convert only one page?</summary><p>Type that page number in the Pages field, for example <code>4</code> or <code>2-5</code>. Ranges use the PDF’s own page numbers, not the numbers printed on the page.</p></details>
+    <details><summary>Can I make each image under 240 KB for upload?</summary><p>Yes — enter 240 in “Max size per image”. The tool lowers the JPEG quality for that page until the file fits, and tells you when a page cannot be squeezed that far.</p></details>
+    <details><summary>Why is the JPG bigger than the PDF?</summary><p>A PDF often stores a scanned page once as a compressed image; converting at 300 or 600 DPI re-samples it at a higher resolution than the original, which adds pixels without adding detail. If the PDF is a scan, 150–300 DPI is usually enough.</p></details>
+    <details><summary>Does it work on a phone or tablet?</summary><p>Yes, in Chrome, Safari, Firefox and Edge. On iOS, images download to the Files app through the share sheet.</p></details>
+  </section>
+
+  <section class="content">
+    <h2>More free tools from the same place</h2>
+    <div class="tools">
+      <a href="https://yougkxm.github.io/passport-photo-check/"><b>Passport photo check</b><span>Check a photo against US, Korea, Schengen and 20 more rules.</span></a>
+      <a href="https://yougkxm.github.io/bank-to-csv/"><b>Bank statement → CSV</b><span>Turn a PDF statement into clean transaction rows.</span></a>
+      <a href="https://yougkxm.github.io/"><b>Fee &amp; profit calculator</b><span>Etsy, Gumroad and Shopify fees, break-even, profit.</span></a>
+      <a href="https://yougkxm.github.io/listing-kit/"><b>Listing kit</b><span>Mockup frames and listing images for online sellers.</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://yougkxm.github.io/">Seller Tools home</a>
+      <a href="https://yougkxm.github.io/passport-photo-check/">Passport photo check</a>
+      <a href="https://yougkxm.github.io/bank-to-csv/">Bank statement → CSV</a>
+      <a href="https://8299181964131.gumroad.com/l/seller-tools-bundle?utm_source=pdf-to-jpg&amp;utm_medium=webtool&amp;utm_campaign=footer">All-in-One Bundle ($49)</a>
+    </div>
+    <div>Seller Tools · free browser tools. PDF conversion uses pdf.js (Apache-2.0) and JSZip (MIT), both served from this site — nothing you load here is sent to a server.</div>
+  </div>
+</footer>
+
+<script src="pdf.min.js"></script>
+<script src="jszip.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
