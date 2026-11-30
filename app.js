@@ -124,7 +124,7 @@
         renderFileList();
         done();
       };
-      reader.readAsArrayBuffer(f.source);
+      reader.readAsArrayBuffer(item.source);
       function done() { pending--; if (pending <= 0) updateEstimate(); }
     });
 
